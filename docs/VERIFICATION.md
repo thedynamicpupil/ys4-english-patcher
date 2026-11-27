@@ -25,19 +25,27 @@ No game bytes are included in this repository or in its test fixtures.
 - Checked shell syntax and simulated both Linux and macOS launcher routing,
   invalid input, and default selection. Windows launcher is included; it has not
   been run locally on Windows.
-- Loaded the offline HTML with local Chrome's headless DOM renderer.
+- Completed the full offline browser flow in Chrome for both text-only and
+  text-and-dub modes: selected the actual CUE/BIN files, submitted the form,
+  generated the disc, and downloaded the resulting ZIP.
+- Independently extracted both browser ZIPs with Python, checked their CRCs,
+  CUE descriptors and verification reports, and compared every output track's
+  SHA-256 against the native reference or unchanged original. All 64 tracks
+  across the two output modes matched.
+- Confirmed the browser made no HTTP requests and reported no runtime errors.
+- Added regression checks for LF, CRLF and CR CUE line endings, plus invalid
+  layout and missing-track rejection.
 - The user visually checked the previously patched text-and-dub disc and
   reported that it looked okay. Its data track is byte-identical to this utility's
   output; this was a user spot-check, not a full playthrough.
 
 ## Limits and reproducible browser checks
 
-The local environment prevents starting an isolated Chrome debugging process,
-and its browser automation host is unavailable. A complete browser UI/download
-test could therefore not be completed here. The core engine has been compared
-byte for byte with native tools; full browser interaction remains a separate
-check. A complete gameplay test, Safari, Windows GUI launching, and macOS GUI
-launching have not been tested locally.
+A complete gameplay test, Safari, Windows GUI launching, and macOS GUI launching
+have not been tested locally. GitHub Actions runs the core and bundled-asset
+checks on Windows, macOS, and Linux; the offline browser smoke check runs on
+Linux. The full disc browser tests use the owner's original disc locally and
+do not upload it to GitHub or CI.
 
 To run the browser integration check on a machine that permits a Chromium
 debugging process:

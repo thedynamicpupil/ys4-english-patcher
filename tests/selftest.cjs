@@ -17,6 +17,11 @@ function window(sourceLength,sourceOffset,targetSize,data,inst,addr){
 function patch(...windows){return new Uint8Array([0xd6,0xc3,0xc4,0,0,...windows.flat()]);}
 function checkSector(sector){const rebuilt=sector.slice();P.rebuildSector(rebuilt);assert.deepEqual(rebuilt,sector);}
 async function main(){
+  const fakeFiles=new Map(M.source.map((s,i)=>[`track ${String(i+1).padStart(2,'0')}.bin`,{size:s.length}]));
+  for(const newline of ['\n','\r\n','\r'])assert.equal(P.parseCue(M.cueTemplate.replace(/\n/g,newline),fakeFiles,M).length,32);
+  assert.throws(()=>P.parseCue(M.cueTemplate.replace('00:02:74','00:02:00'),fakeFiles,M));
+  assert.throws(()=>P.parseCue(M.cueTemplate,new Map(),M));
+  console.log('PASS CUE parsing for Linux, Windows and classic Mac line endings; invalid layout rejection');
   assert.equal(P.crc32(new TextEncoder().encode('123456789')),0xcbf43926);
   const data=new TextEncoder().encode('123456789');assert.equal(P.crc32(data.subarray(4),P.crc32(data.subarray(0,4))),0xcbf43926);
   // Default VCDIFF instructions: ADD, RUN, overlapping target COPY, source COPY.

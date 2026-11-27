@@ -20,18 +20,6 @@ async function loadAsset(name) {
   });
   const bytes=await P.asset(name);delete globalThis.YsAssets[name];return bytes;
 }
-function parseCue(cue,files) {
-  const names=Array.from(cue.matchAll(/^\s*FILE\s+"([^"]+)"\s+BINARY\s*$/gmi),m=>m[1]);
-  P.assert(names.length===32,'Expected a CUE referencing 32 separate BIN tracks. Single-BIN, CHD and ISO/WAV rips are not supported.');
-  const normalize=s=>s.replace(/^\s*(?:CATALOG|REM)[^\n]*$/gmi,'')
-    .replace(/^\s*FILE[^\n]*$/gmi,'FILE').split(/\r?\n/).map(l=>l.trim().replace(/\s+/g,' ').toUpperCase()).filter(Boolean).join('\n');
-  P.assert(normalize(cue)===normalize(M.cueTemplate),'The CUE track modes or indexes do not match the supported Rev 3 disc.');
-  return names.map((name,i)=>{
-    P.assert(!/[\\/]/.test(name),'Keep your CUE and BIN files in one folder; CUE file paths must be plain filenames.');
-    const file=files.get(name.toLowerCase());P.assert(file,`Missing track ${i+1}: ${name}`);
-    P.assert(file.size===M.source[i].length,`Track ${i+1} has an unexpected size. Use an unpatched Japan (Rev 3) dump.`);return file;
-  });
-}
 async function run(event) {
   event.preventDefault();const button=$('#patch-button');button.disabled=true;
   $('#status').hidden=false;$('#download').hidden=true;$('#done-note').hidden=true;$('#log').textContent='';$('#progress').value=0;
@@ -43,7 +31,7 @@ async function run(event) {
     const dub=$('input[name=mode]:checked').value==='dub', files=new Map();
     for(const f of $('#disc-files').files){const key=f.name.toLowerCase();P.assert(!files.has(key),'Duplicate selected filename: '+f.name);files.set(key,f);}
     const cues=[...files.values()].filter(f=>/\.cue$/i.test(f.name));P.assert(cues.length===1,'Select exactly one CUE and all its 32 BIN files together.');
-    const tracks=parseCue(await cues[0].text(),files);
+    const tracks=P.parseCue(await cues[0].text(),files,M);
     log(dub?'Mode: English text + English dub.':'Mode: English text, original Japanese voices.');
     log('Checking all 32 source track SHA-256 hashes. Your originals remain untouched.');
     // Validate the complete disc before building any output.

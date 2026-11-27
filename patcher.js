@@ -13,6 +13,21 @@
   const sha256 = async bytes => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)),
     x => x.toString(16).padStart(2, '0')).join('');
 
+  function parseCue(cue, files, manifest) {
+    const lines=cue.split(/\r\n|\n|\r/).map(line=>line.trim()).filter(Boolean);
+    const names=lines.map(line=>line.match(/^FILE\s+"([^"]+)"\s+BINARY$/i)).filter(Boolean).map(m=>m[1]);
+    assert(names.length===32,'Expected a CUE referencing 32 separate BIN tracks. Single-BIN, CHD and ISO/WAV rips are not supported.');
+    const normalize=s=>s.split(/\r\n|\n|\r/).map(line=>line.trim())
+      .filter(line=>line && !/^(CATALOG|REM)\b/i.test(line))
+      .map(line=>/^FILE\b/i.test(line)?'FILE':line.replace(/\s+/g,' ').toUpperCase()).join('\n');
+    assert(normalize(cue)===normalize(manifest.cueTemplate),'The CUE track modes or indexes do not match the supported Rev 3 disc.');
+    return names.map((name,i)=>{
+      assert(!/[\\/]/.test(name),'Keep your CUE and BIN files in one folder; CUE file paths must be plain filenames.');
+      const file=files.get(name.toLowerCase());assert(file,`Missing track ${i+1}: ${name}`);
+      assert(file.size===manifest.source[i].length,`Track ${i+1} has an unexpected size. Use an unpatched Japan (Rev 3) dump.`);return file;
+    });
+  }
+
   function ppf(data, patch) {
     assert(equal(patch.slice(0, 6), new Uint8Array([80,80,70,51,48,2])) &&
       patch.slice(56, 60).every(x => x === 0), 'Unsupported text patch header.');
@@ -176,6 +191,6 @@
       return new Blob([...this.parts,...this.central,end],{type:'application/zip'});
     }
   }
-  const api={assert,equal,sha256,ppf,vcdiff,rebuildSector,extract,reinsert,asset,patchData,crc32,Zip};
+  const api={assert,equal,sha256,parseCue,ppf,vcdiff,rebuildSector,extract,reinsert,asset,patchData,crc32,Zip};
   scope.YsPatcher=api;if(typeof module!=='undefined')module.exports=api;
 })(globalThis);

@@ -25,3 +25,6 @@ jobs:
       - name: Test Linux and macOS launcher routing
         if: runner.os != 'Windows'
         run: sh tests/launchers.sh
+      - name: Check actual offline browser loading
+        if: runner.os == 'Linux'
+        run: node tests/browser-smoke.cjs
