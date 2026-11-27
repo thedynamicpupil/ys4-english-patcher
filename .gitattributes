@@ -1,0 +1,7 @@
+* text=auto
+*.sh text eol=lf
+*.command text eol=lf
+*.cmd text eol=crlf
+# Lossless, generated asset containers. Keep bytes stable and diffs readable.
+assets/*.js -text -diff
+docs/original/** -text

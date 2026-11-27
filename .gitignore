@@ -1,0 +1,19 @@
+# No game images, BIOS, saves, or locally generated discs belong in this repo.
+*.bin
+*.BIN
+*.cue
+*.CUE
+*.iso
+*.ISO
+*.chd
+*.CHD
+*.pce
+*.sav
+*.srm
+*.zip
+Source/
+output/
+test-output/
+node_modules/
+.DS_Store
+Thumbs.db

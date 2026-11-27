@@ -1,0 +1,27 @@
+name: Verify offline patcher
+on:
+  push:
+    paths-ignore: ['docs/**', '*.md']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify algorithms and every bundled asset
+        run: node tests/selftest.cjs
+      - name: Check shell launcher syntax
+        if: runner.os != 'Windows'
+        run: sh -n start.sh && sh -n start.command
+      - name: Test Linux and macOS launcher routing
+        if: runner.os != 'Windows'
+        run: sh tests/launchers.sh

@@ -1,0 +1,50 @@
+{
+  "translation": {
+    "length": 427465,
+    "sha256": "fe78de06f5646f01e0b19414af12d85314fdef0c42f136986c6a275c6b5d699f",
+    "originalFilename": "YsIV-ISO.ppf",
+    "originalSha256": "fe78de06f5646f01e0b19414af12d85314fdef0c42f136986c6a275c6b5d699f"
+  },
+  "dub": {
+    "length": 26046635,
+    "sha256": "a312f5df1c0565bd8a0d3a7e5458874511b7973d7431cff32e62e48a79c7ec46",
+    "originalFilename": "YsIV.xdelta",
+    "originalSha256": "a312f5df1c0565bd8a0d3a7e5458874511b7973d7431cff32e62e48a79c7ec46"
+  },
+  "audio01": {
+    "length": 7914480,
+    "sha256": "ca2d7f704de15a8cff90534433a2dbc5b521a2eb0ce209e2d95bb21a9c2df760",
+    "originalFilename": "TRACK01.ape",
+    "originalSha256": "baaa57742cef8e9f363de26c96c314ab5cb44e5c3d0ac23610b63fc1ffe7d70f"
+  },
+  "audio07": {
+    "length": 18347952,
+    "sha256": "322ae8b4ae054ddcd0ea57b9dcfe658f495773802afbfd3f1422d1cd87caab05",
+    "originalFilename": "TRACK07.ape",
+    "originalSha256": "4ef536ba28b4a93426587e9765b250ba93525419366d43690f509d027524116c"
+  },
+  "audio24": {
+    "length": 14267232,
+    "sha256": "c391595d09a9f5f92363dc04a49966a661f09ca013e88c359ebfdcec1974d573",
+    "originalFilename": "TRACK24.ape",
+    "originalSha256": "959aa8381dfeb135206f242e2d2837a7725afb764617037a0487086fd25137b3"
+  },
+  "audio28": {
+    "length": 19265232,
+    "sha256": "c1e710d96a7491814b147060ec3f5f34585b245458ac66f75ef8ede0cd8e5da3",
+    "originalFilename": "TRACK28.ape",
+    "originalSha256": "55dddb29db25ee5557f5f2b0229d06f55376475985d9695605a85be771be7951"
+  },
+  "audio29": {
+    "length": 28096992,
+    "sha256": "5c16ce8d7ed173e253d305fe27b2bb2af8d4f2f655cc0bb512b50f8170764ee4",
+    "originalFilename": "TRACK29.ape",
+    "originalSha256": "d60e57f3c4bf351367332c710b05ea9645dbd971d90e9543e4f5f3368a52f7d9"
+  },
+  "audio30": {
+    "length": 55869408,
+    "sha256": "f3bfcc363d557a9debc4c423a4474d97f79983cca45ce3f1f79e5dc9ecd18729",
+    "originalFilename": "TRACK30.ape",
+    "originalSha256": "62563e624cbe2f856f27b39c60d5ca0ca9041fd1b58f77c2db3b77e3be3165f0"
+  }
+}
